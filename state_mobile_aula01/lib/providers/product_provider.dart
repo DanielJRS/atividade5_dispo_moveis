@@ -1,18 +1,28 @@
-import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:http/http.dart' as http;
 import '../models/product.dart';
+import '../services/product_service.dart';
 
-Future<List<Product>> fetchProducts() async {
-  final response =
-      await http.get(Uri.parse('https://fakestoreapi.com/products'));
-  if (response.statusCode == 200) {
-    final List<dynamic> data = jsonDecode(response.body);
-    return data.map((json) => Product.fromJson(json)).toList();
+class ProductNotifier extends AsyncNotifier<List<Product>> {
+  @override
+  Future<List<Product>> build() => ProductService.fetchProducts();
+
+  Future<void> addProduct(Product product) async {
+    final newProduct = await ProductService.addProduct(product);
+    state = AsyncData([...state.value!, newProduct]);
   }
-  throw Exception('Falha ao carregar produtos');
+
+  Future<void> updateProduct(Product product) async {
+    await ProductService.updateProduct(product);
+    state = AsyncData(
+      state.value!.map((p) => p.id == product.id ? product : p).toList(),
+    );
+  }
+
+  Future<void> deleteProduct(int id) async {
+    await ProductService.deleteProduct(id);
+    state = AsyncData(state.value!.where((p) => p.id != id).toList());
+  }
 }
 
-final productProvider = FutureProvider<List<Product>>((ref) async {
-  return fetchProducts();
-});
+final productProvider =
+    AsyncNotifierProvider<ProductNotifier, List<Product>>(ProductNotifier.new);

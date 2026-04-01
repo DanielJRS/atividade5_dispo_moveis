@@ -27,8 +27,38 @@ class Product {
       description: json['description'],
       category: json['category'],
       image: json['image'],
-      rating: (json['rating']['rate'] as num).toDouble(),
-      ratingCount: json['rating']['count'],
+      rating: json['rating'] != null ? (json['rating']['rate'] as num).toDouble() : 0.0,
+      ratingCount: json['rating'] != null ? json['rating']['count'] as int : 0,
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+        'title': title,
+        'price': price,
+        'description': description,
+        'category': category,
+        'image': image,
+      };
+
+  Product copyWith({
+    int? id,
+    String? title,
+    double? price,
+    String? description,
+    String? category,
+    String? image,
+    double? rating,
+    int? ratingCount,
+  }) {
+    return Product(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      price: price ?? this.price,
+      description: description ?? this.description,
+      category: category ?? this.category,
+      image: image ?? this.image,
+      rating: rating ?? this.rating,
+      ratingCount: ratingCount ?? this.ratingCount,
     );
   }
 }
