@@ -35,4 +35,8 @@ class ProductViewModel extends ValueNotifier<ProductState> {
     final message = error.toString().replaceFirst('Exception: ', '');
     return message.isEmpty ? 'Não foi possível carregar os produtos.' : message;
   }
+
+  void reset() {
+    value = const ProductState();
+  }
 }

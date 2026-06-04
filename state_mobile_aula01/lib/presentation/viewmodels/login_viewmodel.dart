@@ -41,4 +41,8 @@ class LoginViewModel extends ValueNotifier<LoginState> {
     final message = error.toString().replaceFirst('Exception: ', '');
     return message.isEmpty ? 'Não foi possível entrar.' : message;
   }
+
+  void reset() {
+    value = const LoginState();
+  }
 }

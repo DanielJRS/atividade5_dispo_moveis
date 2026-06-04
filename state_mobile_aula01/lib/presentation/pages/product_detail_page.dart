@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
 
+import '../viewmodels/favorite_viewmodel.dart';
 import '../viewmodels/product_detail_viewmodel.dart';
 
 class ProductDetailPage extends StatefulWidget {
   final int productId;
   final ProductDetailViewModel viewModel;
+  final FavoriteViewModel favoriteViewModel;
 
   const ProductDetailPage({
     super.key,
     required this.productId,
     required this.viewModel,
+    required this.favoriteViewModel,
   });
 
   @override
@@ -35,7 +38,25 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
           }
 
           if (state.error != null) {
-            return Center(child: Text(state.error!));
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(state.error!, textAlign: TextAlign.center),
+                    const SizedBox(height: 12),
+                    FilledButton.icon(
+                      onPressed: () {
+                        widget.viewModel.loadProduct(widget.productId);
+                      },
+                      icon: const Icon(Icons.refresh),
+                      label: const Text('Tentar novamente'),
+                    ),
+                  ],
+                ),
+              ),
+            );
           }
 
           final product = state.product;
@@ -53,14 +74,46 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                     product.thumbnail,
                     height: 220,
                     fit: BoxFit.contain,
+                    loadingBuilder: (context, child, loadingProgress) {
+                      if (loadingProgress == null) return child;
+                      return const SizedBox(
+                        height: 220,
+                        child: Center(child: CircularProgressIndicator()),
+                      );
+                    },
                     errorBuilder: (context, error, stack) =>
                         const Icon(Icons.broken_image, size: 100),
                   ),
                 ),
                 const SizedBox(height: 16),
-                Text(
-                  product.title,
-                  style: Theme.of(context).textTheme.titleLarge,
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        product.title,
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                    ),
+                    ValueListenableBuilder<FavoriteState>(
+                      valueListenable: widget.favoriteViewModel,
+                      builder: (context, favoriteState, _) {
+                        final isFavorite = favoriteState.contains(product.id);
+                        return IconButton(
+                          tooltip: isFavorite
+                              ? 'Remover dos favoritos'
+                              : 'Adicionar aos favoritos',
+                          onPressed: () {
+                            widget.favoriteViewModel.toggle(product.id);
+                          },
+                          icon: Icon(
+                            isFavorite ? Icons.favorite : Icons.favorite_border,
+                            color: isFavorite ? Colors.red : null,
+                          ),
+                        );
+                      },
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 8),
                 Text(

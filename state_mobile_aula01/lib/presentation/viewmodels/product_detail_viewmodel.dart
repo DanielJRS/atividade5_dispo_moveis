@@ -31,4 +31,8 @@ class ProductDetailViewModel extends ValueNotifier<ProductDetailState> {
       );
     }
   }
+
+  void reset() {
+    value = const ProductDetailState();
+  }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../viewmodels/favorite_viewmodel.dart';
 import '../viewmodels/login_viewmodel.dart';
 import '../viewmodels/product_detail_viewmodel.dart';
 import '../viewmodels/product_viewmodel.dart';
@@ -12,6 +13,7 @@ class SessionGate extends StatefulWidget {
   final LoginViewModel loginViewModel;
   final ProductViewModel productViewModel;
   final ProductDetailViewModel productDetailViewModel;
+  final FavoriteViewModel favoriteViewModel;
 
   const SessionGate({
     super.key,
@@ -19,6 +21,7 @@ class SessionGate extends StatefulWidget {
     required this.loginViewModel,
     required this.productViewModel,
     required this.productDetailViewModel,
+    required this.favoriteViewModel,
   });
 
   @override
@@ -57,8 +60,15 @@ class _SessionGateState extends State<SessionGate> {
         return ProductListPage(
           viewModel: widget.productViewModel,
           detailViewModel: widget.productDetailViewModel,
+          favoriteViewModel: widget.favoriteViewModel,
           sessionManager: widget.sessionViewModel.sessionManager,
-          onLogout: widget.sessionViewModel.logout,
+          onLogout: () async {
+            await widget.sessionViewModel.logout();
+            widget.loginViewModel.reset();
+            widget.productViewModel.reset();
+            widget.productDetailViewModel.reset();
+            widget.favoriteViewModel.reset();
+          },
         );
       },
     );

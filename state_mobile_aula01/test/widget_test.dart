@@ -1,15 +1,16 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:state_mobile_aula01/data/datasources/session_manager.dart';
-import 'package:state_mobile_aula01/data/datasources/session_storage.dart';
-import 'package:state_mobile_aula01/domain/entities/auth_user.dart';
-import 'package:state_mobile_aula01/domain/entities/product.dart';
-import 'package:state_mobile_aula01/domain/repositories/auth_repository.dart';
-import 'package:state_mobile_aula01/domain/repositories/product_repository.dart';
-import 'package:state_mobile_aula01/main.dart';
-import 'package:state_mobile_aula01/presentation/viewmodels/login_viewmodel.dart';
-import 'package:state_mobile_aula01/presentation/viewmodels/product_detail_viewmodel.dart';
-import 'package:state_mobile_aula01/presentation/viewmodels/product_viewmodel.dart';
+import 'package:mobile_arquitetura_01/data/datasources/session_manager.dart';
+import 'package:mobile_arquitetura_01/data/datasources/session_storage.dart';
+import 'package:mobile_arquitetura_01/domain/entities/auth_user.dart';
+import 'package:mobile_arquitetura_01/domain/entities/product.dart';
+import 'package:mobile_arquitetura_01/domain/repositories/auth_repository.dart';
+import 'package:mobile_arquitetura_01/domain/repositories/product_repository.dart';
+import 'package:mobile_arquitetura_01/main.dart';
+import 'package:mobile_arquitetura_01/presentation/viewmodels/favorite_viewmodel.dart';
+import 'package:mobile_arquitetura_01/presentation/viewmodels/login_viewmodel.dart';
+import 'package:mobile_arquitetura_01/presentation/viewmodels/product_detail_viewmodel.dart';
+import 'package:mobile_arquitetura_01/presentation/viewmodels/product_viewmodel.dart';
 
 void main() {
   testWidgets('mostra a tela de login sem sessao salva', (tester) async {
@@ -26,6 +27,7 @@ void main() {
         ),
         productViewModel: ProductViewModel(productRepository),
         productDetailViewModel: ProductDetailViewModel(productRepository),
+        favoriteViewModel: FavoriteViewModel(),
       ),
     );
     await tester.pumpAndSettle();

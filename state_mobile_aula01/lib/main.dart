@@ -8,6 +8,7 @@ import 'data/datasources/session_storage.dart';
 import 'data/repositories/auth_repository_impl.dart';
 import 'data/repositories/product_repository_impl.dart';
 import 'presentation/pages/session_gate.dart';
+import 'presentation/viewmodels/favorite_viewmodel.dart';
 import 'presentation/viewmodels/login_viewmodel.dart';
 import 'presentation/viewmodels/product_detail_viewmodel.dart';
 import 'presentation/viewmodels/product_viewmodel.dart';
@@ -30,6 +31,7 @@ void main() {
       ),
       productViewModel: ProductViewModel(productRepository),
       productDetailViewModel: ProductDetailViewModel(productRepository),
+      favoriteViewModel: FavoriteViewModel(),
     ),
   );
 }
@@ -39,6 +41,7 @@ class MyApp extends StatelessWidget {
   final LoginViewModel loginViewModel;
   final ProductViewModel productViewModel;
   final ProductDetailViewModel productDetailViewModel;
+  final FavoriteViewModel favoriteViewModel;
 
   const MyApp({
     super.key,
@@ -46,6 +49,7 @@ class MyApp extends StatelessWidget {
     required this.loginViewModel,
     required this.productViewModel,
     required this.productDetailViewModel,
+    required this.favoriteViewModel,
   });
 
   @override
@@ -59,6 +63,7 @@ class MyApp extends StatelessWidget {
         loginViewModel: loginViewModel,
         productViewModel: productViewModel,
         productDetailViewModel: productDetailViewModel,
+        favoriteViewModel: favoriteViewModel,
       ),
     );
   }

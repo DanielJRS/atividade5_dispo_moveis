@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../data/datasources/session_manager.dart';
 import '../../domain/entities/product.dart';
+import '../viewmodels/favorite_viewmodel.dart';
 import '../viewmodels/product_detail_viewmodel.dart';
 import '../viewmodels/product_viewmodel.dart';
 import '../widgets/product_tile.dart';
@@ -10,6 +11,7 @@ import 'product_detail_page.dart';
 class ProductListPage extends StatefulWidget {
   final ProductViewModel viewModel;
   final ProductDetailViewModel detailViewModel;
+  final FavoriteViewModel favoriteViewModel;
   final SessionManager sessionManager;
   final Future<void> Function() onLogout;
 
@@ -17,6 +19,7 @@ class ProductListPage extends StatefulWidget {
     super.key,
     required this.viewModel,
     required this.detailViewModel,
+    required this.favoriteViewModel,
     required this.sessionManager,
     required this.onLogout,
   });
@@ -39,6 +42,7 @@ class _ProductListPageState extends State<ProductListPage> {
         builder: (_) => ProductDetailPage(
           productId: product.id,
           viewModel: widget.detailViewModel,
+          favoriteViewModel: widget.favoriteViewModel,
         ),
       ),
     );
@@ -69,7 +73,23 @@ class _ProductListPageState extends State<ProductListPage> {
           }
 
           if (state.error != null) {
-            return Center(child: Text(state.error!));
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(state.error!, textAlign: TextAlign.center),
+                    const SizedBox(height: 12),
+                    FilledButton.icon(
+                      onPressed: widget.viewModel.loadProducts,
+                      icon: const Icon(Icons.refresh),
+                      label: const Text('Tentar novamente'),
+                    ),
+                  ],
+                ),
+              ),
+            );
           }
 
           return RefreshIndicator(
@@ -80,6 +100,10 @@ class _ProductListPageState extends State<ProductListPage> {
                 final product = state.products[index];
                 return ProductTile(
                   product: product,
+                  favoriteListenable: widget.favoriteViewModel,
+                  onFavoritePressed: () {
+                    widget.favoriteViewModel.toggle(product.id);
+                  },
                   onTap: () => _openDetail(product),
                 );
               },
